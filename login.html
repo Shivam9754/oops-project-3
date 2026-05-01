@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Parking - Login/Signup</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      color: #e0e0e0;
+    }
+    .auth-container {
+      background: #1e2a38;
+      padding: 2.2rem 2rem;
+      border-radius: 11px;
+      width: 350px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.20);
+    }
+    .auth-tabs {
+      display: flex;
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      padding: 1rem;
+      background: #16213e;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    .auth-tab.active {
+      border-bottom: 3px solid #3498db;
+      background: #0f3460;
+      font-weight: bold;
+    }
+    .auth-form {
+      display: none;
+      margin-top: 1.5rem;
+    }
+    .auth-form.active {
+      display: block;
+    }
+    .auth-form label {
+      font-weight: 600;
+      color: #95a5a6;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .auth-form input,
+    .auth-form select {
+      width: 100%;
+      padding: 0.7rem;
+      margin: 0.3rem 0 1rem;
+      border-radius: 7px;
+      border: 1px solid #0f3460;
+      background: #1a1a2e;
+      color: #d5dff5;
+      box-sizing: border-box;
+    }
+    .auth-form button {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .auth-form button:hover {
+      background: linear-gradient(135deg, #2980b9 0%, #1f5a91 100%);
+    }
+    .message {
+      color: #27ae60;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .error-message {
+      color: #e74c3c;
+      text-align: center;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="loginTabBtn">Login</div>
+      <div class="auth-tab" id="signupTabBtn">Sign Up</div>
+    </div>
+
+    <!-- Login Form -->
+    <form class="auth-form active" id="loginForm">
+      <label for="loginPhone">Phone Number</label>
+      <input id="loginPhone" type="tel" placeholder="Enter phone number" required />
+      <button type="submit">Login</button>
+      <div id="loginMsg" class="message"></div>
+    </form>
+
+    <!-- Signup Form -->
+    <form class="auth-form" id="signupForm">
+      <label for="signupName">Full Name</label>
+      <input id="signupName" type="text" required />
+
+      <label for="signupPhone">Phone Number</label>
+      <input id="signupPhone" type="tel" required />
+
+      <label for="signupEmail">Email</label>
+      <input id="signupEmail" type="email" required />
+
+      <label for="signupCarNo">Car Number</label>
+      <input id="signupCarNo" type="text" required />
+
+      <label for="signupCarType">Car Type</label>
+      <select id="signupCarType" required>
+        <option value="">Select</option>
+        <option value="SUV">SUV</option>
+        <option value="Hatchback">Hatchback</option>
+        <option value="Compact">Compact</option>
+        <option value="Sedan">Sedan</option>
+      </select>
+
+      <button type="submit">Sign Up</button>
+      <div id="signupMsg" class="message"></div>
+    </form>
+  </div>
+
+  <script>
+    // Tab switching
+    const loginTabBtn = document.getElementById('loginTabBtn');
+    const signupTabBtn = document.getElementById('signupTabBtn');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+
+    loginTabBtn.onclick = () => {
+      loginTabBtn.classList.add('active');
+      signupTabBtn.classList.remove('active');
+      loginForm.classList.add('active');
+      signupForm.classList.remove('active');
+    };
+    
+    signupTabBtn.onclick = () => {
+      signupTabBtn.classList.add('active');
+      loginTabBtn.classList.remove('active');
+      signupForm.classList.add('active');
+      loginForm.classList.remove('active');
+    };
+
+    // Database helpers
+    function usersDB() {
+      let db = localStorage.getItem('users');
+      if (!db) db = '[]';
+      return JSON.parse(db);
+    }
+    
+    function saveUser(user) {
+      const db = usersDB();
+      db.push(user);
+      localStorage.setItem('users', JSON.stringify(db));
+    }
+
+    // Signup logic
+    signupForm.onsubmit = function(e) {
+      e.preventDefault();
+      
+      const phone = document.getElementById('signupPhone').value.trim();
+      const existingUser = usersDB().find(u => u.phone === phone);
+      
+      if (existingUser) {
+        document.getElementById('signupMsg').className = 'error-message';
+        document.getElementById('signupMsg').textContent = 'Phone number already registered!';
+        return;
+      }
+      
+      const user = {
+        UID: "UID" + Math.random().toString(36).substr(2, 8).toUpperCase(),
+        name: document.getElementById('signupName').value,
+        phone: phone,
+        email: document.getElementById('signupEmail').value,
+        carNo: document.getElementById('signupCarNo').value,
+        carType: document.getElementById('signupCarType').value
+      };
+      
+      saveUser(user);
+      
+      document.getElementById('signupMsg').className = 'message';
+      document.getElementById('signupMsg').textContent = '✅ Sign-up successful! Please login.';
+      signupForm.reset();
+      
+      setTimeout(() => {
+        loginTabBtn.click();
+      }, 1500);
+    };
+
+    // Login logic
+    loginForm.onsubmit = function(e) {
+      e.preventDefault();
+      
+      const phone = document.getElementById('loginPhone').value.trim();
+      const user = usersDB().find(u => u.phone === phone);
+      
+      if (user) {
+        localStorage.setItem('currentUserUID', user.UID);
+        document.getElementById('loginMsg').className = 'message';
+        document.getElementById('loginMsg').textContent = '✅ Login successful! Redirecting...';
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 600);
+      } else {
+        document.getElementById('loginMsg').className = 'error-message';
+        document.getElementById('loginMsg').textContent = '❌ No account found. Please sign up!';
+      }
+    };
+  </script>
+</body>
+</html>

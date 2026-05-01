@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Features - Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Cat GIF Container - Top Left */
+        .cat-corner {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .cat-corner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Main Content Area */.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 60px;
+    max-width: 1300px; /* was 900px */
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+.features-section {
+    padding: 40px 60px; /* increase horizontal padding */
+}
+
+        .features-section h2 {
+            color: #0f3460;
+            margin-bottom: 30px;
+            font-size: 32px;
+            border-bottom: 3px solid #0f3460;
+            padding-bottom: 15px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0f3460;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .feature-card h3 {
+            color: #0f3460;
+            margin-bottom: 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-card h3::before {
+            content: "🎫";
+            font-size: 28px;
+        }
+
+        .feature-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .feature-card ul li {
+            padding: 8px 0;
+            color: #b0b0b0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .feature-card ul li::before {
+            content: "✓";
+            color: #0f3460;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .apply-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 73, 94, 0.4);
+        }
+
+        .apply-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 73, 94, 0.6);
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1a1a2e;
+            color: #0f3460;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: #0f3460;
+            color: white;
+        }
+
+        @media (min-width: 1400px) {
+    .content-wrapper {
+        max-width: 100vw;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Cat GIF in Top Left Corner -->
+    <div class="cat-corner">
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cute Cat">
+    </div>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-button">← Back to Home</a>
+
+    <div class="about-container">
+        <div class="content-wrapper">
+            <!-- New Features Section -->
+            <div class="features-section">
+                <h2>🚀 New Features</h2>
+
+                <div class="feature-card">
+                    <h3>Smart Parking Card & FASTag</h3>
+                    
+                    <p>Just like your metro card or FASTag for tolls, we're introducing <strong>Smart Parking Cards</strong> and <strong>FASTag Labels</strong> for seamless parking!</p>
+
+                    <ul>
+                        <li><strong>One-time setup</strong> - Load money once, use multiple times</li>
+                        <li><strong>Quick entry & exit</strong> - No QR scanning needed</li>
+                        <li><strong>Auto-deduction</strong> - Automatic payment on exit</li>
+                        <li><strong>Works like Metro Card</strong> - Swipe and go!</li>
+                        <li><strong>FASTag integration</strong> - Use your vehicle's existing FASTag</li>
+                        <li><strong>Recharge anytime</strong> - Online top-up available</li>
+                    </ul>
+
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>No daily ticket hassle</li>
+                        <li>Faster entry/exit</li>
+                        <li>Track all parking expenses</li>
+                        <li>Monthly usage reports</li>
+                    </ul>
+
+                    <a href="https://forms.google.com/your-form-link" target="_blank" class="apply-button">
+                        📝 Pre-Apply for Card/FASTag
+                    </a>
+                </div>
+
+                <div class="feature-card" style="border-left-color: #95a5a6;">
+                    <h3 style="color: #95a5a6;">Coming Soon</h3>
+                    <h3 style="color: #95a5a6; font-size: 18px;">⚡ More Features in Pipeline</h3>
+                    
+                    <ul>
+                        <li>Monthly/Yearly subscription plans</li>
+                        <li>Corporate parking accounts</li>
+                        <li>Loyalty points & cashback</li>
+                        <li>Priority parking for cardholders</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

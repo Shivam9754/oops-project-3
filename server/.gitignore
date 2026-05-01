@@ -1,0 +1,38 @@
+# Node.js
+node_modules/
+
+# dotenv files (keep secrets out of repo)
+.env
+.env.*.local
+.env.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+
+# Coverage
+coverage/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Sensitive files
+credentials.json
+*.pem
+*.key
+
+# Misc
+.cache/
+
+# Optional: lockfiles (uncomment if you don't want lockfile checked in)
+# package-lock.json
+# yarn.lock

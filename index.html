@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🚗 Smart Parking</div>
+        <ul class="nav-links">
+            <li><a href="#" id="searchTab">Search</a></li>
+            <li><a href="#" id="historyTab">History</a></li>
+            <li><a href="#book">Book Parking</a></li>
+            <li><a href="#areas" id="allParkingTab">All Parking Areas</a></li>
+            <li><a href="about.html">New Features</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="notification-icon" id="notificationIcon">
+                🔔
+                <span class="notification-badge" id="notificationBadge">0</span>
+            </div>
+            <div class="user-profile" id="userProfileIcon">
+                <div class="user-icon">👤</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal with Two Options -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content search-modal-content">
+            <span class="close">&times;</span>
+            <h2>🔍 Search Location</h2>
+            
+            <!-- Search Options -->
+            <div class="search-options">
+                <button onclick="searchByLocation()" class="search-option-btn">
+                    📍 Search by Your Location
+                    <small>Find nearest parking automatically</small>
+                </button>
+                <button onclick="document.getElementById('manualSearchSection').style.display='block'; this.parentElement.style.display='none'" class="search-option-btn">
+                    🗺️ Search by Address
+                    <small>Enter a specific location</small>
+                </button>
+            </div>
+            
+            <!-- Manual Search Section (Hidden by default) -->
+            <div id="manualSearchSection" style="display:none;">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Enter location (e.g., Connaught Place, Delhi)" />
+                    <button id="searchButton" onclick="performSearch()">Search</button>
+                </div>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nearby Panel -->
+    <div id="nearbyPanel" class="nearby-panel" style="display:none;">
+        <div class="nearby-header">
+            <h3>Nearby Parking</h3>
+            <div style="display: flex; gap: 8px; align-items: center">
+                <button id="nearbyClose" class="close-panel">✕</button>
+            </div>
+        </div>
+        <div id="nearbyList" class="nearby-list"></div>
+    </div>
+
+    <!-- All Parking Areas Modal -->
+    <div id="parkingAreasModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>All Parking Areas</h2>
+            <div id="parkingAreasList"></div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="userProfileModal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <span class="close">&times;</span>
+            <h2>⚙️ User Settings</h2>
+            <div class="profile-section">
+                <h3>Account Information</h3>
+                <div class="profile-info">
+                    <div class="profile-item">
+                        <label>Name:</label>
+                        <input type="text" id="userName" />
+                    </div>
+                    <div class="profile-item">
+                        <label>Email:</label>
+                        <input type="email" id="userEmail" />
+                    </div>
+                    <div class="profile-item">
+                        <label>Phone:</label>
+                        <input type="tel" id="userPhone" />
+                    </div>
+                    <div class="profile-item">
+                        <label>Default Vehicle:</label>
+                        <input type="text" id="defaultVehicle" />
+                    </div>
+                </div>
+            </div>
+            <div class="profile-section">
+                <h3>Preferences</h3>
+                <div class="profile-item">
+                    <label>Notification Alerts:</label>
+                    <select id="notificationPreference">
+                        <option value="30">30 minutes before</option>
+                        <option value="60">1 hour before</option>
+                        <option value="15">15 minutes before</option>
+                    </select>
+                </div>
+                <div class="profile-item">
+                    <label>Auto-Extend Booking:</label>
+                    <select id="autoExtend">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+            </div>
+            <button class="save-profile-btn" id="saveProfileBtn">Save Changes</button>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>🔔 Notifications</h3>
+            <button class="clear-notifications" id="clearNotifications">Clear All</button>
+        </div>
+        <div id="notificationList" class="notification-list"></div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content history-modal-content">
+            <span class="close">&times;</span>
+            <h2>Booking History</h2>
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Parking Spot No.</th>
+                        <th>Parking Space Name</th>
+                        <th>Car Number</th>
+                        <th>Booking Time</th>
+                        <th>Duration (Hours)</th>
+                        <th>Billing Amount (₹)</th>
+                        <th>Print Bill</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <div class="info-section">
+        <h2>Available Parking Locations in Delhi</h2>
+        <p>Click on any parking marker on the map to view available slots</p>
+    </div>
+
+    <!-- Parking Slot Modal -->
+    <div id="parkingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Parking Slots</h2>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #4CAF50;"></span>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #f44336;"></span>
+                    <span>Booked</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #2196F3;"></span>
+                    <span>Reserved</span>
+                </div>
+            </div>
+            <div id="slotDisplay"></div>
+        </div>
+    </div>
+
+    <!-- Booking Form Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Parking Slot: <span id="selectedSlotDisplay"></span></h2>
+            <form id="bookingForm">
+                <label for="bookingType">Booking Type:</label>
+                <select id="bookingType" required>
+                    <option value="spot">Book on Spot</option>
+                    <option value="advance">Reserve in Advance</option>
+                </select>
+                <label for="bookingTime">Date & Time:</label>
+                <input type="datetime-local" id="bookingTime" required>
+                <label for="duration">Duration (hours):</label>
+                <input type="number" id="duration" min="1" max="24" value="2" required>
+                <label for="vehicleNumber">Vehicle Number:</label>
+                <input type="text" id="vehicleNumber" required>
+                <label for="vehicleType">Vehicle Type:</label>
+                <select id="vehicleType" required>
+                    <option value="car">Car</option>
+                    <option value="bike">Bike</option>
+                    <option value="truck">Truck</option>
+                </select>
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="qrcode.min.js"></script>
+
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
